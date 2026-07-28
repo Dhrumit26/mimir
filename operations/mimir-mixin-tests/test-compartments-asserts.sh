@@ -53,6 +53,9 @@ for RING_NAME in "compactor" "store-gateway"; do
   done
 done
 
+assert_matches "${RULES_FILE}" 'deployment_without_compartment' \
+  "No rule records the actual replica count of a component across its read compartments, so the namespace-wide required_replicas rules have nothing to join against."
+
 if [ $FAILED -ne 0 ]; then
   exit 1
 fi
